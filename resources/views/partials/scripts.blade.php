@@ -127,7 +127,10 @@
         }
         if (diagToggleBtn) {
             diagToggleBtn.setAttribute('aria-expanded', 'false');
-            diagToggleBtn.textContent = 'Show details';
+            diagToggleBtn.textContent = 'Details';
+        }
+        if (lockBtn) {
+            lockBtn.hidden = true;
         }
         if (terminalOutput) {
             terminalOutput.textContent = 'Run an authorized Artisan command above to view output.';
@@ -221,6 +224,9 @@
         }
 
         clearAuthError();
+        if (lockBtn) {
+            lockBtn.hidden = false;
+        }
         authView.hidden = true;
         consoleView.hidden = false;
         commandInput.focus();
@@ -634,7 +640,7 @@
         diagBody.hidden = false;
         if (diagToggleBtn) {
             diagToggleBtn.setAttribute('aria-expanded', 'true');
-            diagToggleBtn.textContent = 'Hide details';
+            diagToggleBtn.textContent = 'Hide';
         }
     }
 
@@ -643,7 +649,7 @@
             const willOpen = diagBody.hidden;
             diagBody.hidden = !willOpen;
             diagToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-            diagToggleBtn.textContent = willOpen ? 'Hide details' : 'Show details';
+            diagToggleBtn.textContent = willOpen ? 'Hide' : 'Details';
         });
     }
 
