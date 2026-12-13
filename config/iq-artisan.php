@@ -85,8 +85,16 @@ return [
 
     'confirmation_commands' => [
         'migrate',
+        'migrate:fresh',
+        'migrate:refresh',
+        'migrate:reset',
+        'migrate:rollback',
+        'db:wipe',
+        'db:seed',
         'storage:link',
         'queue:restart',
+        'queue:clear',
+        'queue:flush',
         'optimize',
         'config:cache',
         'route:cache',
@@ -176,6 +184,30 @@ return [
         'migrate' => [
             'allow_arguments' => false,
             'allowed_options' => ['force', 'pretend', 'step', 'isolated'],
+        ],
+        'migrate:fresh' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['force', 'seed', 'seeder', 'step'],
+        ],
+        'migrate:refresh' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['force', 'seed', 'seeder', 'step'],
+        ],
+        'migrate:reset' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['force', 'pretend'],
+        ],
+        'migrate:rollback' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['force', 'pretend', 'step', 'batch'],
+        ],
+        'db:wipe' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['force', 'drop-views', 'drop-types'],
+        ],
+        'db:seed' => [
+            'allow_arguments' => false,
+            'allowed_options' => ['class', 'force'],
         ],
         'migrate:status' => [
             'allow_arguments' => false,

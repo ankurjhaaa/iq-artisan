@@ -11,7 +11,7 @@ class CommandPolicyTest extends TestCase
 {
     public function test_permanent_blocked_commands_cannot_be_removed_by_config(): void
     {
-        config()->set('iq-artisan.allowed_commands', ['tinker', 'down', 'migrate:fresh', 'about']);
+        config()->set('iq-artisan.allowed_commands', ['tinker', 'down', 'key:generate', 'about']);
         config()->set('iq-artisan.blocked_commands', []);
 
         $policy = $this->app->make(CommandPolicy::class);
@@ -19,8 +19,33 @@ class CommandPolicyTest extends TestCase
         $this->assertContains('tinker', $policy->blockedCommands());
         $this->assertNotContains('tinker', $policy->allowedCommands());
         $this->assertNotContains('down', $policy->allowedCommands());
-        $this->assertNotContains('migrate:fresh', $policy->allowedCommands());
+        $this->assertNotContains('key:generate', $policy->allowedCommands());
         $this->assertContains('about', $policy->allowedCommands());
+    }
+
+    public function test_destructive_migration_and_seed_commands_are_blocked_by_default_but_opt_in_via_config(): void
+    {
+        $policy = $this->app->make(CommandPolicy::class);
+
+        // Blocked by default (not in allowed_commands)
+        $this->assertNotContains('migrate:fresh', $policy->allowedCommands());
+        $this->assertNotContains('db:seed', $policy->allowedCommands());
+
+        // Allowed when developer explicitly opts in via config
+        config()->set('iq-artisan.allowed_commands', [
+            ...config('iq-artisan.allowed_commands'),
+            'migrate:fresh',
+            'db:seed',
+        ]);
+
+        $fresh = $policy->authorize('migrate:fresh --force --seed');
+        $this->assertSame('migrate:fresh', $fresh['canonical']);
+        $this->assertTrue($fresh['requires_confirmation']);
+
+        $seed = $policy->authorize('db:seed --class=DatabaseSeeder --force');
+        $this->assertSame('db:seed', $seed['canonical']);
+        $this->assertSame('DatabaseSeeder', $seed['parameters']['--class']);
+        $this->assertTrue($seed['requires_confirmation']);
     }
 
     public function test_additional_blocked_commands_override_allowlist(): void
@@ -109,7 +134,7 @@ class CommandPolicyTest extends TestCase
     {
         $blocked = DefaultCommands::blocked();
 
-        foreach (['migrate:fresh', 'db:wipe', 'tinker', 'down', 'key:generate', 'config:show'] as $cmd) {
+        foreach (['db', 'tinker', 'serve', 'down', 'key:generate', 'config:show', 'queue:work', 'reverb:start'] as $cmd) {
             $this->assertContains($cmd, $blocked);
         }
     }

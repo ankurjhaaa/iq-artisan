@@ -290,14 +290,13 @@ Implemented in `StorageManager::hitRateLimit()` using `flock(LOCK_EX)` on `rate-
 
 ## 14. Command Allowlist & 15. Permanent Blocklist
 
-`DefaultCommands::blocked()` defines the permanent, unremovable blocklist:
-- `migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`
-- `db:wipe`, `db:seed`, `db`
-- `tinker`, `serve`, `down`
+`DefaultCommands::blocked()` defines the permanent, unremovable blocklist (interactive shells, infinite daemons, secret-exposing commands, and maintenance lock-out):
+- `db`, `tinker`, `serve`, `down`
 - `key:generate`, `env:encrypt`, `env:decrypt`, `config:show`
-- `queue:work`, `queue:listen`, `queue:clear`, `queue:flush`
-- `schedule:work`, `schedule:run`
+- `queue:work`, `queue:listen`, `schedule:work`
 - `horizon`, `reverb:start`, `octane:start`, `pail`
+
+Destructive migration and seeding commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `db:seed`) are **excluded from `allowed_commands` by default**, but can be explicitly opted into via `config/iq-artisan.php` when needed (with confirmation and option policies).
 
 `CommandPolicy` resolves the **canonical registered command name** from Symfony Console (`Artisan::all()`) before any policy check:
 1. Rejects shell operators (`;`, `&&`, `||`, `|`, `` ` ``, `$(`, `>`, `<`, `\n`, `\r`).

@@ -7,19 +7,16 @@ final class DefaultCommands
     /**
      * Commands permanently blocked by IQ Artisan.
      *
-     * These cannot be removed via published configuration.
+     * Restricted to interactive shells, infinite daemons, secret-exposing
+     * commands, and maintenance lock-out (`down`). Destructive migration/seed
+     * commands are NOT in `allowed_commands` by default, but can be opted into
+     * explicitly by the developer in `config/iq-artisan.php`.
      *
      * @return list<string>
      */
     public static function blocked(): array
     {
         return [
-            'migrate:fresh',
-            'migrate:refresh',
-            'migrate:reset',
-            'migrate:rollback',
-            'db:wipe',
-            'db:seed',
             'db',
             'tinker',
             'serve',
@@ -30,10 +27,7 @@ final class DefaultCommands
             'config:show',
             'queue:work',
             'queue:listen',
-            'queue:clear',
-            'queue:flush',
             'schedule:work',
-            'schedule:run',
             'horizon',
             'reverb:start',
             'octane:start',

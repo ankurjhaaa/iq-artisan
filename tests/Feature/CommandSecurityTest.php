@@ -13,8 +13,8 @@ class CommandSecurityTest extends TestCase
             ...config('iq-artisan.allowed_commands'),
             'tinker',
             'down',
-            'migrate:fresh',
-            'db:wipe',
+            'key:generate',
+            'config:show',
         ]);
 
         $token = $this->authenticateAndGetToken();
@@ -26,10 +26,10 @@ class CommandSecurityTest extends TestCase
         $listed = $commandsResp->json('commands');
         $this->assertNotContains('tinker', $listed);
         $this->assertNotContains('down', $listed);
-        $this->assertNotContains('migrate:fresh', $listed);
-        $this->assertNotContains('db:wipe', $listed);
+        $this->assertNotContains('key:generate', $listed);
+        $this->assertNotContains('config:show', $listed);
 
-        foreach (['tinker', 'down', 'migrate:fresh', 'db:wipe'] as $blocked) {
+        foreach (['tinker', 'down', 'key:generate', 'config:show'] as $blocked) {
             $this->postJson('/iq-artisan/execute', [
                 'command' => $blocked,
             ], $this->sameOriginHeaders([

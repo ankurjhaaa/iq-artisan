@@ -73,5 +73,24 @@ class ConfigurationTest extends TestCase
 
         $this->assertNotEmpty($publishable);
     }
+
+    public function test_install_command_publishes_configuration_file(): void
+    {
+        $target = config_path('iq-artisan.php');
+        if (is_file($target)) {
+            @unlink($target);
+        }
+
+        try {
+            $this->artisan('iq-artisan:install', ['--force' => true])
+                ->assertSuccessful();
+
+            $this->assertFileExists($target);
+        } finally {
+            if (is_file($target)) {
+                @unlink($target);
+            }
+        }
+    }
 }
 

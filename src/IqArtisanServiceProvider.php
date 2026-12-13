@@ -3,6 +3,7 @@
 namespace Tymiqly\IqArtisan;
 
 use Illuminate\Support\ServiceProvider;
+use Tymiqly\IqArtisan\Console\InstallCommand;
 use Tymiqly\IqArtisan\Services\AuditLogger;
 use Tymiqly\IqArtisan\Services\AuthenticationService;
 use Tymiqly\IqArtisan\Services\CommandExecutor;
@@ -59,6 +60,10 @@ class IqArtisanServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../config/iq-artisan.php' => $this->app->configPath('iq-artisan.php'),
             ], 'iq-artisan-config');
+
+            $this->commands([
+                InstallCommand::class,
+            ]);
         }
 
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'iq-artisan');

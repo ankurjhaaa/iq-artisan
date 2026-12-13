@@ -88,6 +88,8 @@ With IQ Artisan installed:
 ### Publishing Configuration (Optional)
 
 ```bash
+php artisan iq-artisan:install
+# or
 php artisan vendor:publish --tag=iq-artisan-config
 ```
 
@@ -133,9 +135,11 @@ When disabled, all IQ Artisan endpoints return HTTP `404`.
 
 ### Permanent Blocked Commands
 
-IQ Artisan permanently blocks destructive, interactive, or long-running commands regardless of configuration:
+IQ Artisan permanently blocks interactive shells, infinite daemon workers, secret-exposing commands, and `down` regardless of configuration:
 
-`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `db:seed`, `db`, `tinker`, `serve`, `down`, `key:generate`, `env:encrypt`, `env:decrypt`, `config:show`, `queue:work`, `queue:listen`, `queue:clear`, `queue:flush`, `schedule:work`, `schedule:run`, `horizon`, `reverb:start`, `octane:start`, `pail`.
+`db`, `tinker`, `serve`, `down`, `key:generate`, `env:encrypt`, `env:decrypt`, `config:show`, `queue:work`, `queue:listen`, `schedule:work`, `horizon`, `reverb:start`, `octane:start`, `pail`.
+
+Destructive migration and seeding commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `db:seed`) are **disabled by default** (not in `allowed_commands`), but can be explicitly enabled in `config/iq-artisan.php` if you need them during initial setup.
 
 ### Allowed Commands & Custom Policies
 
