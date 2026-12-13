@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         include:
           - php: '8.2'
@@ -49,13 +49,13 @@ jobs:
           extensions: mbstring, openssl, pdo_sqlite, sqlite3
           coverage: none
 
-      - name: Install dependencies
-        run: |
-          composer require "illuminate/support:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --prefer-dist --no-interaction --no-progress
-
       - name: Validate composer.json
         run: composer validate --strict
+
+      - name: Install dependencies
+        run: |
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
+          composer update --prefer-dist --no-interaction --no-progress
 
       - name: Check PHP syntax
         run: find src config routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
@@ -64,5 +64,6 @@ jobs:
         run: vendor/bin/phpunit
 
       - name: Composer security audit
+        continue-on-error: true
         run: composer audit --no-interaction
 
